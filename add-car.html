@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Your Car - QuickLink Chauffeurs</title>
+  <style>
+    /* Global */
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #fff9e6;
+      color: #222;
+    }
+
+    /* Header */
+    header {
+      background: #ffcc00; /* Yellow background */
+      color: #111;
+      text-align: center;
+      padding: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+
+    header .logo {
+      height: 70px;
+      display: block;
+      margin: 0 auto 10px;
+    }
+
+    header h1 {
+      margin: 5px 0;
+      font-size: 28px;
+      font-weight: 800;
+      color: #111;
+    }
+
+    header nav {
+      margin-top: 10px;
+    }
+
+    header nav a {
+      color: #111;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 16px;
+      border-radius: 6px;
+      margin: 0 5px;
+      transition: 0.3s;
+    }
+
+    header nav a:hover,
+    header nav a.active {
+      background: #111;
+      color: #ffcc00;
+    }
+
+    /* Form Section */
+    .form-section {
+      background: #fff;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 35px;
+      border-radius: 15px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    }
+
+    .form-section h2 {
+      text-align: center;
+      color: #111;
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .form-section p {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #555;
+    }
+
+    form h3 {
+      background: #ffcc00;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 18px;
+      color: #111;
+      margin-top: 25px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="number"],
+    input[type="date"],
+    input[type="file"] {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      transition: border 0.3s, box-shadow 0.3s;
+    }
+
+    input:focus {
+      border-color: #ffcc00;
+      outline: none;
+      box-shadow: 0 0 6px #ffcc00;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 25px;
+      border: none;
+      border-radius: 10px;
+      background: #ffcc00;
+      color: #111;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #e6b800;
+      transform: scale(1.02);
+    }
+
+    #carMessage {
+      margin-top: 20px;
+      text-align: center;
+      font-weight: bold;
+      color: green;
+    }
+
+    /* Footer */
+    footer {
+      background: #ffcc00;
+      color: #111;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="images/q.png" alt="QuickLink Chauffeurs Logo" class="logo">
+    <h1>QuickLink Chauffeurs</h1>
+    <nav>
+      <a href="index.html">Book a Ride</a>
+      <a href="add-car.html" class="active">Add Your Car</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="form-section">
+      <h2>🚘 Register Your Car & Join our Fleet</h2>
+      <p>Please provide full details. We only work with verified owners & vehicles.</p>
+
+      <form action="https://formspree.io/f/mgvlpdpj" method="POST" enctype="multipart/form-data">
+        <!-- Owner Details -->
+        <h3>👤 Owner Details</h3>
+        <label>Full Name (as per ID):</label>
+        <input type="text" name="ownerName" required>
+
+        <label>National ID Number:</label>
+        <input type="text" name="idNumber" required>
+
+        <label>Active Phone Number:</label>
+        <input type="tel" name="ownerPhone" required>
+
+        <label>Emergency Contact Number:</label>
+        <input type="tel" name="emergencyPhone" required>
+
+        <label>Email Address:</label>
+        <input type="email" name="email" required>
+
+        <label>Residential Address:</label>
+        <input type="text" name="residentialAddress" required>
+
+        <label>Driving License Number:</label>
+        <input type="text" name="licenseNumber" required>
+
+        <label>Driving License Expiry Date:</label>
+        <input type="date" name="licenseExpiry" required>
+
+        <!-- Car Details -->
+        <h3>🚗 Car Details</h3>
+        <label>Car Make & Model:</label>
+        <input type="text" name="carMakeModel" required>
+
+        <label>Car Registration Number:</label>
+        <input type="text" name="carReg" required>
+
+        <label>Year of Manufacture:</label>
+        <input type="number" name="yearOfManufacture" min="1990" max="2025" required>
+
+        <label>Car Color:</label>
+        <input type="text" name="carColor" required>
+
+        <label>Seating Capacity:</label>
+        <input type="number" name="seatingCapacity" required>
+
+        <label>Insurance Policy Number:</label>
+        <input type="text" name="insurancePolicy" required>
+
+        <label>Insurance Expiry Date:</label>
+        <input type="date" name="insuranceExpiry" required>
+
+        <label>Last Car Inspection Date:</label>
+        <input type="date" name="inspectionDate" required>
+
+        <label>Car Logbook Number:</label>
+        <input type="text" name="logbookNumber" required>
+
+        <!-- Uploads -->
+        <h3>📂 Upload Documents</h3>
+        <label>Upload Copy of ID:</label>
+        <input type="file" name="idCopy" accept="image/*,.pdf" required>
+
+        <label>Upload Driving License:</label>
+        <input type="file" name="licenseCopy" accept="image/*,.pdf" required>
+
+        <label>Upload Insurance Certificate:</label>
+        <input type="file" name="insuranceCopy" accept="image/*,.pdf" required>
+
+        <label>Upload Logbook Copy:</label>
+        <input type="file" name="logbookCopy" accept="image/*,.pdf" required>
+
+        <label>Upload Car Photos (Front, Side, Back):</label>
+        <input type="file" name="carPhotos" accept="image/*" multiple required>
+
+        <button type="submit">✅ Submit Car for Review</button>
+      </form>
+      <p id="carMessage"></p>
+      <p><center>NB: THIS INFORMATION IS OBTAINED TO IMPROVE THE SECURITY OF OUR CLIENTS</center></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 QuickLink Chauffeurs. All Rights Reserved.</p>
+  </footer>
+</body>
+</html>
